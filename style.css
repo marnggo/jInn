@@ -109,6 +109,13 @@ ul,ol{list-style:none;padding:0}
 .rail a:focus-visible{outline-offset:-4px}
 
 html:has(dialog[open]){overflow:hidden;background:#14261F}
+html:has(.loader[open]){background:#F6C22D}
+body:has(.loader[open]:not(.leaving))>:not(.loader){visibility:hidden}
+.loader{position:fixed;inset:0;z-index:40;width:100vw;height:100%;max-width:none;max-height:none;border:0;padding:0;background:#F6C22D;color:#14261F;outline:0}
+.loader[open]{display:grid;place-content:center;justify-items:center;gap:1.5rem}
+.loader svg{width:min(17rem,60vw);height:auto;fill:#14261f2e}
+.loader .fill{fill:#14261F;clip-path:inset(calc(100% - var(--done,0%)) 0 0)}
+.loader p{font-weight:700;font-size:1.25rem;font-variant-numeric:tabular-nums}
 .notice{margin:auto;border:0;width:min(34rem,100% - 2.5rem);max-height:calc(100% - 2.5rem);overflow:auto;padding:clamp(1.75rem,5vw,3rem);background:#F6C22D;color:#14261F}
 .notice::backdrop{background:#14261f8c}
 .notice h2{font-size:clamp(1.8rem,5vw,2.6rem);margin-bottom:1rem}

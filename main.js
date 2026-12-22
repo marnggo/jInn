@@ -50,14 +50,32 @@ function cutout(scene) {
 }
 const cuts = Object.fromEntries($$('.scene').map(s => [s.dataset.pose, cutout(s)]));
 
-/* ---------- Disclaimer, shown on every visit ---------- */
+/* ---------- Loading screen, then the disclaimer, on every visit ---------- */
 
-const notice = $('.notice');
-notice.showModal();
+const loader = $('.loader'), notice = $('.notice'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+loader.close(); loader.showModal(); // reopened as a modal so the page behind cannot be scrolled or tabbed into
+loader.addEventListener('cancel', e => e.preventDefault());
+{
+  const photos = [...document.images], bar = $('p', loader);
+  let ready = 0;
+  const all = photos.map(p => p.decode().catch(() => {}).then(() => { // a photo that fails must not hold up the page
+    const percent = Math.round(++ready / photos.length * 100);
+    loader.style.setProperty('--done', percent + '%');
+    bar.setAttribute('aria-valuenow', percent);
+    bar.textContent = `Loading ${percent}%`;
+  }));
+  // shortcut: opens after 30 seconds even if a photo has stalled, raise it if the photos get much heavier
+  Promise.race([Promise.all([...all, document.fonts.ready]), new Promise(r => setTimeout(r, 3e4))]).then(() => {
+    const open = () => { loader.close(); notice.showModal(); };
+    loader.classList.add('leaving');
+    if (calm.matches) open();
+    else gsap.fromTo(loader, { clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 100% 0%)', delay: .35, duration: .8, ease: 'power3.inOut', onComplete: open });
+  });
+}
 
 /* ---------- Menu ---------- */
 
-const menu = $('.menu'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+const menu = $('.menu');
 $('.menu-button').addEventListener('click', () => {
   menu.showModal();
   if (!calm.matches) gsap.from('.menu a', { xPercent: 60, opacity: 0, duration: .6, stagger: .06, ease: 'power3.out', clearProps: 'transform,opacity' });
@@ -183,7 +201,7 @@ gsap.matchMedia().add('(prefers-reduced-motion:no-preference)', () => {
   const { state, draw } = cuts.yama;
   if (scrollY < 10 && !location.hash) {
     state.intro = 1; draw();
-    const intro = gsap.timeline({ paused: notice.open });
+    const intro = gsap.timeline({ paused: true });
     notice.addEventListener('close', () => intro.play(), { once: true });
     intro
       .to(state, { intro: 0, duration: 2, ease: 'expo.inOut', onUpdate: draw })
