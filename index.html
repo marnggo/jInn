@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koigiri 鯉霧, a hot spring inn in the mountains</title>
+<meta name="description" content="Koigiri is a fictional Japanese hot spring inn with twelve rooms and four baths at the end of a mountain valley.">
+<meta name="theme-color" content="#F6C22D">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23F6C22D' d='M0 0h32v32H0z'/><path fill='%2314261F' d='M4 12h5v11h4.500V5h5v18H23V12h5v16H4z'/></svg>">
+<link rel="preload" href="fonts/murecho.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#book">Skip to booking</a>
+
+<dialog class="notice" aria-labelledby="notice-title" aria-describedby="notice-text">
+  <h2 id="notice-title">This is not a real inn</h2>
+  <p id="notice-text">Koigiri is a fake site, made only to showcase my design and development skills. You can't book a stay here, and nothing you enter is sent anywhere.</p>
+  <form method="dialog"><button class="button" style="--bg:#14261F;--ink:#F6C22D" autofocus>I understand, show me the site</button></form>
+  <p class="credit">Made and designed by Marn <a href="https://github.com/marnggo">GitHub</a> <a href="https://marn.works/">Website</a></p>
+</dialog>
+
+<nav class="rail" aria-label="Chapters">
+  <a href="#top" style="--bg:#F6C22D;--ink:#14261F"><span lang="ja" aria-hidden="true">山</span><b>Welcome</b></a>
+  <a href="#rooms" style="--bg:#F4B3BF;--ink:#4A0F24"><span lang="ja" aria-hidden="true">室</span><b>Rooms</b></a>
+  <a href="#baths" style="--bg:#1034C8;--ink:#fff"><span lang="ja" aria-hidden="true">湯</span><b>Baths</b></a>
+  <a href="#dinner" style="--bg:#BFDDF2;--ink:#7A1220"><span lang="ja" aria-hidden="true">食</span><b>Dinner</b></a>
+  <a href="#road" style="--bg:#A8D8B9;--ink:#123524"><span lang="ja" aria-hidden="true">道</span><b>Getting here</b></a>
+  <a href="#book" style="--bg:#F0563A;--ink:#2A0D12"><span lang="ja" aria-hidden="true">宿</span><b>Book a room</b></a>
+</nav>
+
+<button class="menu-button" type="button" aria-haspopup="dialog">Menu</button>
+<dialog class="menu" aria-label="Menu">
+  <button class="menu-close" type="button">Close</button>
+  <a href="#rooms" style="color:#F4B3BF"><span lang="ja" aria-hidden="true">室</span>Rooms</a>
+  <a href="#baths" style="color:#BFDDF2"><span lang="ja" aria-hidden="true">湯</span>Baths</a>
+  <a href="#dinner" style="color:#fff"><span lang="ja" aria-hidden="true">食</span>Dinner</a>
+  <a href="#road" style="color:#A8D8B9"><span lang="ja" aria-hidden="true">道</span>Getting here</a>
+  <a class="button" href="#book" style="--bg:#F6C22D;--ink:#14261F">Book a room</a>
+</dialog>
+
+<main>
+<section class="scene hero" id="top" data-pose="yama" style="--bg:#F6C22D;--ink:#14261F">
+  <div class="stage">
+    <div class="open">
+      <div class="cam"><img src="images/mountain.webp" alt="Cedar forest and autumn trees above a river, with mist on the ridge" fetchpriority="high"></div>
+      <div class="mist" aria-hidden="true"><i></i><i></i></div>
+      <svg class="mask" aria-hidden="true"><path fill-rule="evenodd" data-focus="498 482 92" d="M-40000-40000H40000V40000H-40000ZM64 960V306H246V736H407V70H593V736H754V306H936V960H754V896H246V960Z"/></svg>
+      <div class="links">
+        <a href="#rooms"><span lang="ja">客室</span> Rooms</a>
+        <a href="#baths"><span lang="ja">温泉</span> Baths</a>
+        <a href="#dinner"><span lang="ja">食事</span> Dinner</a>
+      </div>
+      <a class="button" href="#book" style="--bg:#14261F;--ink:#F6C22D">Book a room</a>
+      <h1 class="title"><span class="jp" lang="ja"><b>鯉霧</b><i>山の湯宿</i></span><span class="en">Koigiri, a hot spring inn in the mountains</span></h1>
+    </div>
+    <div class="after valley">
+      <div class="slab" aria-hidden="true"></div>
+      <div class="slab">
+        <h2 class="jp" lang="ja">谷のいちばん奥</h2>
+        <p>The road ends here, where the cedars meet the river. Twelve rooms and four baths, and no other lights in the valley.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="rooms" data-pose="shitsu" style="--bg:#F4B3BF;--ink:#4A0F24">
+  <div class="stage">
+    <div class="open">
+      <div class="cam"><img src="images/window.webp" alt="Maple trees seen through a gourd-shaped window, from a room with a red rug" loading="lazy"></div>
+      <svg class="mask" aria-hidden="true"><path fill-rule="evenodd" data-focus="498 712 88" d="M-40000-40000H40000V40000H-40000ZM44 364V113H412V40H588V113H956V364H850V413H823Q836 430 848 446Q896 510 936 569L809 653H865V769H590V824H960V960H40V824H410V769H135V653H410V601Q247 607 84 611L80 475Q164 473 246 471Q262 441 276 413H150V364ZM210 249V297H790V249H210ZM749 573Q671 584 590 591V653H805Q779 614 749 573ZM447 413Q437 438 425 463Q425 464 424 464Q430 464 435 464Q547 460 652 448Q638 431 623 413H447Z"/></svg>
+      <h2 class="title"><span class="jp" lang="ja">庭を望む<br>十二の部屋</span><span class="en">Twelve rooms that look onto the garden</span></h2>
+    </div>
+    <div class="after doors" aria-hidden="true"><i></i><i></i></div>
+  </div>
+</section>
+<section class="rooms" aria-label="Rooms and prices" style="--bg:#F4B3BF;--ink:#4A0F24">
+  <article>
+    <div class="pic"><img src="images/room-bamboo.webp" alt="Tatami room with a low lacquer table set for tea" loading="lazy"></div>
+    <h3><span lang="ja">竹の間</span> Bamboo room</h3>
+    <p>8 mats, sleeps 2</p><p class="price">¥32,000</p>
+    <a class="button" href="#book" data-room="bamboo">Book this room</a>
+  </article>
+  <article>
+    <div class="pic"><img src="images/room-garden.webp" alt="Dim tatami room with a round window full of green leaves" loading="lazy"></div>
+    <h3><span lang="ja">庭の間</span> Garden room</h3>
+    <p>10 mats, sleeps 3</p><p class="price">¥38,000</p>
+    <a class="button" href="#book" data-room="garden">Book this room</a>
+  </article>
+  <article>
+    <div class="pic"><img src="images/room-cottage.webp" alt="Sunlight falling across a low table and a floor cushion" loading="lazy"></div>
+    <h3><span lang="ja">離れ</span> Garden cottage</h3>
+    <p>12 mats, sleeps 4</p><p class="price">¥62,000</p>
+    <a class="button" href="#book" data-room="cottage">Book this room</a>
+  </article>
+  <p class="note">Prices are per person, per night, with dinner and breakfast</p>
+</section>
+
+<section class="scene" id="baths" data-pose="yu" style="--bg:#1034C8;--ink:#fff">
+  <div class="stage">
+    <div class="open">
+      <div class="cam"><img src="images/water.webp" alt="Steam drifting over pale blue hot spring water" loading="lazy"></div>
+      <div class="ripples" aria-hidden="true"></div>
+      <svg class="mask" aria-hidden="true"><path fill-rule="evenodd" data-focus="420 252 90" d="M-40000-40000H40000V40000H-40000ZM667 977 670 868Q601 940 530 998L442 908Q524 849 590 782Q620 751 647 718H609Q549 778 476 834Q403 889 326 939L248 843Q335 793 404 742Q419 730 435 718H381Q341 749 300 776L262 729Q248 773 233 816Q203 900 162 980L24 914Q63 838 93 760Q123 681 148 596L286 643Q286 644 286 644Q331 611 373 575H280V469H973V575H543Q525 594 506 612H953Q952 672 950 730Q948 789 942 838Q937 887 926 920Q916 953 898 963Q877 975 838 978Q800 982 754 980Q709 979 667 977ZM330 432V72H911V432ZM187 560Q142 514 97 474Q52 435 8 401L96 285Q145 322 194 365Q243 408 291 458ZM199 306Q165 273 126 240Q88 207 46 174L134 58Q181 93 222 129Q264 165 301 202ZM512 205H729V167H512ZM512 337H729V299H512ZM688 849Q696 849 708 850Q732 850 754 848Q777 847 781 844Q788 839 792 806Q796 772 797 718H792Q745 787 688 849Z"/></svg>
+      <h2 class="title"><span class="jp" lang="ja">夜通し入れる<br>四つの湯</span><span class="en">Four baths, open all night</span></h2>
+    </div>
+    <ul class="after baths">
+      <li style="--w:58%"><div class="pic"><img src="images/bath-open.webp" alt="" loading="lazy"></div><div><h3><span lang="ja">露天の湯</span> Open-air bath</h3><p>Out on the rocks, open all night</p></div></li>
+      <li style="--w:40%"><div class="pic"><img src="images/bath-cypress.webp" alt="" loading="lazy"></div><div><h3><span lang="ja">檜の湯</span> Cypress bath</h3><p>Indoors, warm in any weather</p></div></li>
+      <li style="--w:51%"><div class="pic"><img src="images/bath-foot.webp" alt="" loading="lazy"></div><div><h3><span lang="ja">足湯</span> Foot bath</h3><p>Beside the river, no need to undress</p></div></li>
+      <li style="--w:31%"><div class="pic"><img src="images/bath-private.webp" alt="" loading="lazy"></div><div><h3><span lang="ja">貸切の湯</span> Private bath</h3><p>Yours for 50 minutes, ask at the desk</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="scene dinner" id="dinner" data-pose="shoku" style="--bg:#BFDDF2;--ink:#7A1220">
+  <div class="stage">
+    <div class="open">
+      <div class="cam"><img src="images/sweets.webp" alt="Small colourful bites on a blue and white plate" loading="lazy"></div>
+      <svg class="mask" aria-hidden="true"><path fill-rule="evenodd" data-focus="228 546 86" d="M-40000-40000H40000V40000H-40000ZM59 373 7 203Q97 174 200 134Q304 93 406 48H594Q696 93 800 134Q903 174 993 203L941 373Q894 351 846 329V649L953 720Q926 757 896 792Q884 806 871 819Q922 834 979 844L875 986Q801 958 738 930Q675 902 619 868Q575 840 533 804L547 935Q420 954 299 965Q178 976 59 980L43 834Q92 832 142 829V335Q100 354 59 373ZM416 680H318V816Q416 806 518 791Q514 787 510 784Q464 740 416 680ZM736 278Q728 274 720 270Q610 218 500 154Q390 218 280 270Q272 274 264 278H412V207H588V278H736ZM318 574H670V532H318V574ZM318 436H670V394H318V436ZM798 680H619Q670 724 726 756Q757 728 783 698Q791 689 798 680Z"/></svg>
+      <h2 class="title"><span class="jp" lang="ja">旬を一皿ずつ</span><span class="en">Dinner, one small dish at a time</span></h2>
+    </div>
+    <div class="after courses">
+      <div class="course-head"><h3 class="jp" lang="ja">お品書き</h3><p>The menu follows the market, so it changes most days. Dinner reaches your room at six or at half past seven.</p></div>
+      <div class="dish"><span class="jp" lang="ja">先付</span>Starter</div>
+      <div class="dish"><span class="jp" lang="ja">椀物</span>Soup</div>
+      <div class="pic wide"><img src="images/soup.webp" alt="Clear soup with bamboo shoots and tofu in a wooden bowl" loading="lazy"></div>
+      <div class="dish"><span class="jp" lang="ja">お造り</span>Sashimi</div>
+      <div class="dish"><span class="jp" lang="ja">焼物</span>Grilled fish</div>
+      <div class="pic"><img src="images/fish.webp" alt="Three grilled river fish standing in a cedar tub" loading="lazy"></div>
+      <div class="dish"><span class="jp" lang="ja">煮物</span>Simmered vegetables</div>
+      <div class="dish"><span class="jp" lang="ja">ご飯</span>Rice</div>
+      <div class="pic"><img src="images/lacquer.webp" alt="Black and gold lacquer bowls with cranes on the lids" loading="lazy"></div>
+      <div class="dish"><span class="jp" lang="ja">水菓子</span>Fruit</div>
+    </div>
+  </div>
+</section>
+
+<section class="scene flip" id="road" data-pose="michi" style="--bg:#A8D8B9;--ink:#123524">
+  <div class="stage">
+    <div class="open">
+      <div class="cam"><img src="images/steps.webp" alt="Log steps climbing through an autumn cedar forest" loading="lazy"></div>
+      <svg class="mask" aria-hidden="true"><path fill-rule="evenodd" data-focus="200 806 80" d="M-40000-40000H40000V40000H-40000ZM206 379Q168 327 122 276Q76 225 23 179L145 73Q186 112 232 166Q268 207 301 251V135H408Q407 134 406 132Q388 108 362 79L520 37Q552 72 576 106Q587 121 596 135H661Q682 111 698 90Q717 65 730 41L890 70Q872 101 848 132Q848 134 847 135H962V261H705Q703 267 700 274Q694 288 688 302H916V786H330V302H521Q523 297 526 292Q531 278 538 261H309Q314 269 320 277ZM518 974Q416 974 341 953Q266 932 218 897Q214 895 211 892Q209 895 207 898Q174 949 114 989L20 853Q60 827 84 796Q108 765 121 731V590H39V434H281V711Q281 746 302 774Q322 802 378 818Q433 834 538 834H971L968 974ZM486 407V441H760V407ZM486 527V561H760V527H486ZM760 647H486V681H760V647Z"/></svg>
+      <h2 class="title"><span class="jp" lang="ja">駅まで<br>お迎えします</span><span class="en">We meet you at the station</span></h2>
+    </div>
+  </div>
+</section>
+<section class="ride" aria-label="Directions" style="--bg:#A8D8B9;--ink:#123524">
+  <div class="stage">
+    <div class="pic rail-pic"><img src="images/rail.webp" alt="Single railway track curving away from a country platform" loading="lazy"></div>
+    <div class="pic road-pic"><img src="images/road.webp" alt="Road bending through trees in morning light" loading="lazy"></div>
+    <div class="route" aria-hidden="true"><i></i></div>
+    <ol>
+      <li><h3 lang="ja">霧谷駅まで電車で</h3><p>Take the train to Kiridani Station</p></li>
+      <li><h3 lang="ja">改札でお待ちします</h3><p>We wait at the gate for the 2.10 and 4.10 trains</p></li>
+      <li><h3 lang="ja">車で二十五分</h3><p>Drive 25 minutes up the valley</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="scene stay" data-pose="yado" style="--bg:#F0563A;--ink:#2A0D12">
+  <div class="run">
+    <div class="stage">
+      <div class="open">
+        <div class="cam"><img src="images/inn.webp" alt="A wooden inn at night with its lamps lit" loading="lazy"></div>
+        <div class="dusk" aria-hidden="true"></div>
+        <svg class="mask" aria-hidden="true"><path fill-rule="evenodd" data-focus="184 598 94" d="M-40000-40000H40000V40000H-40000ZM44 364V113H412V30H588V113H956V364H919V433H710Q704 454 698 475H920V968H754V932H511V968H345V475H534Q540 459 545 442Q546 438 548 433H325V406Q304 449 280 488V980H124V696Q93 731 60 766L6 600Q69 535 120 460Q150 413 176 364ZM210 249V302L325 330V287H790V249H210ZM511 816H754V766H511V816ZM511 650H754V601H511V650Z"/></svg>
+      </div>
+    </div>
+  </div>
+  <form class="book" id="book">
+    <h2><span class="jp" lang="ja">今夜は鯉霧で</span><span class="en">Stay with us</span></h2>
+    <div class="fields">
+      <label><span><span lang="ja">到着</span> Arrive</span><input type="date" name="arrive" required></label>
+      <label><span><span lang="ja">出発</span> Leave</span><input type="date" name="leave" required></label>
+      <label><span><span lang="ja">客室</span> Room</span><select name="room">
+        <option value="bamboo" data-rate="32000" data-sleeps="2">Bamboo room</option>
+        <option value="garden" data-rate="38000" data-sleeps="3">Garden room</option>
+        <option value="cottage" data-rate="62000" data-sleeps="4">Garden cottage</option>
+      </select></label>
+      <label><span><span lang="ja">人数</span> Guests</span><select name="guests"><option value="1">1 person</option><option value="2" selected>2 people</option></select></label>
+      <output name="total">Choose your dates to see the price</output>
+      <button class="button" style="--bg:#2A0D12;--ink:#fff">Book a room</button>
+      <p class="done" role="status"></p>
+    </div>
+  </form>
+</section>
+</main>
+
+<footer>
+  <p class="name" lang="ja">鯉霧</p>
+  <nav aria-label="Footer">
+    <a href="#rooms"><span lang="ja">客室</span> Rooms</a>
+    <a href="#baths"><span lang="ja">温泉</span> Baths</a>
+    <a href="#dinner"><span lang="ja">食事</span> Dinner</a>
+    <a href="#road"><span lang="ja">道順</span> Getting here</a>
+  </nav>
+  <p>stay@koigiri.example<br>Kiridani valley</p>
+  <p class="credit">Made and designed by Marn <a href="https://github.com/marnggo">GitHub</a> <a href="https://marn.works/">Website</a></p>
+  <small>Koigiri is a made-up inn. Photographs from Unsplash by gorbadoyan, wenhao_ruan, filizelaerts, fwm3u, alan_j, marcovockner, banktayawee, claybanks, cli_k, supradoc, seiya_maeda, yosuke_ota, gakusuyama, hitthetrailjack, tsuyoshikozu, kimaira and lapulapu133.</small>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="booking.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+@font-face{font-family:Murecho;font-weight:500 900;font-display:swap;src:url(fonts/murecho.woff2) format("woff2")}
+/* Murecho has no 鯉, 檜 or 椀, so those come from Noto Sans JP. */
+@font-face{font-family:Murecho;font-weight:500 900;font-display:swap;src:url(fonts/noto-extra.woff2) format("woff2");unicode-range:U+9BC9,U+6A9C,U+6900}
+/* The font holds only the characters this page uses. After adding Japanese text, fetch it again (see README). */
+
+*{margin:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-gutter:stable;-webkit-text-size-adjust:100%}
+body{font:500 1.125rem/1.5 Murecho,"Hiragino Sans","Yu Gothic",sans-serif;background:#F6C22D;color:#14261F}
+main{display:block;overflow:clip}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-underline-offset:.25em}
+h1,h2,h3{font-weight:700;line-height:1.15;text-wrap:balance}
+ul,ol{list-style:none;padding:0}
+:focus-visible{outline:3px solid;outline-offset:3px}
+.jp{writing-mode:vertical-rl;font-weight:900;line-height:1.35;white-space:nowrap;font-size:min(4.2vw,7.4svh)}
+.jp .c{display:inline-block}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.en{font-size:clamp(1.6rem,2.8vw,2.6rem);line-height:1.15;letter-spacing:-.01em}
+.pic{overflow:hidden}
+.button{display:inline-block;background:var(--bg);color:var(--ink);border:0;font:700 1.125rem/1.2 Murecho,sans-serif;padding:.95em 1.7em;text-align:center;text-decoration:none;cursor:pointer;transition:transform .15s}
+.button:hover{transform:scale(1.04)}
+.button:active{transform:scale(.96)}
+.skip{position:fixed;z-index:30;left:1rem;top:-5rem;background:#14261F;color:#F6C22D;padding:.8rem 1.2rem}
+.skip:focus{top:1rem}
+
+/* Chapters: a photo behind a sheet of colour with a kanji cut out of it */
+.scene,.rooms,.ride{position:relative;background:var(--bg);color:var(--ink)}
+.stage{position:relative;overflow:hidden}
+.open{position:relative;height:100svh;overflow:hidden}
+.cam,.dusk,.ripples,.mist,.mask{position:absolute;inset:0;width:100%;height:100%}
+.cam img{will-change:transform}
+.mask{pointer-events:none}
+.mask path{fill:var(--bg)}
+.title .jp,.title .en{position:absolute}
+.title .jp{top:8svh;right:5vw}
+.title .en{right:5vw;bottom:7svh;width:min(26vw,24rem)}
+.flip .title .jp{right:auto;left:4.5vw}
+.flip .title .en{right:auto;left:5vw}
+.dusk{background:#0b0406;opacity:0}
+
+.hero .title .jp{right:auto;left:4.6vw;top:13svh;line-height:1.15}
+.hero .title .jp b{font-size:min(7.2vw,12.5svh);font-weight:900}
+.hero .title .jp i{font-style:normal;font-size:min(2.4vw,4svh);display:block;position:absolute;left:100%;top:.2em;margin-left:.5em}
+.hero .title .en{right:auto;left:5vw;width:min(23vw,20rem)}
+.links{position:absolute;top:2.6rem;right:18rem;display:flex;gap:2rem;font-size:1.0625rem}
+.links a,footer nav a{text-decoration:none}
+.links a:hover,footer nav a:hover{text-decoration:underline}
+.hero .open>.button{position:absolute;top:2rem;right:5vw}
+.mist i{position:absolute;left:-30%;width:160%;height:55%;top:2%;background:radial-gradient(closest-side,#eef2f1d9,#eef2f100);}
+.mist i+i{top:38%;left:-10%;height:45%;opacity:.7}
+
+.ripples span{position:absolute;width:26rem;height:13rem;margin:-6.5rem 0 0 -13rem;border:3px solid #fff;border-radius:50%}
+
+.valley .slab{background:var(--bg);padding:8svh 3vw;display:flex;gap:3vw}
+.valley .slab:first-child,.doors{display:none}
+.valley p{max-width:15rem;font-size:1.25rem}
+
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw 3vw;padding:12svh 7vw 14svh 5vw}
+.rooms .pic{aspect-ratio:4/5;margin-bottom:1.5rem}
+.rooms article:nth-child(2){margin-top:14svh}
+.rooms article:nth-child(3){margin-top:-6svh}
+.rooms h3 span{display:block;font-weight:900;font-size:clamp(2.2rem,3.6vw,3.4rem)}
+.rooms h3{font-size:1.25rem;line-height:1.4;margin-bottom:.4rem}
+.price{font-weight:700;font-size:1.7rem;margin:.3rem 0 1rem}
+.rooms .button{background:var(--ink);color:var(--bg)}
+.rooms .note{grid-column:1}
+
+.baths{display:grid;grid-template-rows:repeat(4,minmax(9rem,25svh))}
+.baths li{display:flex;align-items:center;gap:3vw;background:var(--bg);padding:.5svh 6vw .5svh 0;min-height:0;box-shadow:0 0 0 1px var(--bg)}
+.baths .pic{width:var(--w);height:100%;flex:none;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.baths h3{font-size:clamp(1.1rem,2vw,1.75rem)}
+.baths h3 span{display:block;font-weight:900;font-size:clamp(1.8rem,min(4.6vw,8svh),4.2rem)}
+
+.courses{display:flex;flex-flow:row-reverse wrap;align-items:flex-start;gap:5vw;background:var(--bg);padding:9svh 6vw}
+.course-head{display:flex;flex-direction:row-reverse;gap:3vw;align-items:flex-start}
+.course-head .jp{font-size:15svh;line-height:1.1}
+.course-head p{width:17rem;align-self:flex-end}
+.dish{text-align:center;font-size:1.25rem;font-weight:700;display:grid;justify-items:center;gap:1.4rem}
+.dish .jp{font-size:min(13svh,9rem);line-height:1.1}
+.courses .pic{height:58svh;aspect-ratio:3/4;flex:none}
+.courses .wide{aspect-ratio:5/4}
+
+.ride .stage{min-height:100svh;display:grid;grid-template:1fr auto auto/62fr 34fr;column-gap:4fr;gap:0 4vw}
+.rail-pic,.road-pic{height:62svh}
+.road-pic{position:relative;background:var(--bg);box-shadow:-4vw 0 var(--bg)}
+.route{grid-column:1/-1;height:6px;margin:5svh 5vw 0;position:relative}
+.route i{position:absolute;inset:0;background:var(--ink);transform:scaleX(var(--p,1));transform-origin:0 50%}
+.ride ol{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;padding:2.5svh 7vw 6svh 5vw}
+.ride h3{font-weight:900;font-size:clamp(1.5rem,2.5vw,2.3rem);margin-bottom:.5rem}
+
+.book{position:relative;min-height:100svh;padding:8svh 5vw;display:flex;gap:2.4vw;align-items:flex-start;pointer-events:none}
+.book>*{pointer-events:auto}
+.book h2{display:contents}
+.book .en{position:absolute;left:calc(5vw + min(4.2vw,7.4svh)*1.35 + 2.4vw)}
+.fields{width:17.5rem;display:grid;gap:min(1.1rem,1.8svh);padding-top:4.6rem}
+.fields label{display:grid;gap:.3rem;font-size:1rem}
+.fields input,.fields select{font:700 1.125rem Murecho,sans-serif;color:inherit;background:var(--bg);border:2px solid;border-radius:0;height:3.25rem;padding:0 .8rem;width:100%;color-scheme:light}
+.fields output{font-size:1.125rem}
+.fields output b{display:block;font-size:2rem;line-height:1.2}
+.done:empty{display:none}
+
+.rail{position:fixed;z-index:10;right:0;top:50%;transform:translateY(-50%);display:grid;justify-items:end}
+.rail a{display:flex;align-items:center;flex-direction:row-reverse;height:3rem;min-width:.75rem;width:.75rem;background:var(--bg);color:var(--ink);text-decoration:none;overflow:hidden;white-space:nowrap;transition:width .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 0 1px #0002}
+.rail span{flex:none;width:3rem;text-align:center;font-weight:900;font-size:1.7rem;opacity:0;transition:opacity .2s}
+.rail b{padding-left:1rem;font-weight:700;font-size:1rem}
+.rail a[aria-current]{width:3rem}
+.rail:hover a,.rail a:focus-visible{width:10rem}
+.rail a[aria-current] span,.rail:hover span,.rail a:focus-visible span{opacity:1}
+.rail a:focus-visible{outline-offset:-4px}
+
+html:has(dialog[open]){overflow:hidden;background:#14261F}
+.notice{margin:auto;border:0;width:min(34rem,100% - 2.5rem);max-height:calc(100% - 2.5rem);overflow:auto;padding:clamp(1.75rem,5vw,3rem);background:#F6C22D;color:#14261F}
+.notice::backdrop{background:#14261f8c}
+.notice h2{font-size:clamp(1.8rem,5vw,2.6rem);margin-bottom:1rem}
+.notice p{font-size:1.25rem;margin-bottom:2rem}
+.notice .credit{font-size:1.125rem;margin:2rem 0 0}
+
+.menu-button{display:none}
+.menu{border:0;padding:5.5rem 1.25rem 1.25rem;width:100%;height:100%;max-width:none;max-height:none;background:#14261F;color:#F6C22D}
+.menu[open]{display:flex;flex-direction:column;justify-content:space-between}
+.menu a:not(.button){display:flex;align-items:center;gap:1.75rem;font-weight:700;font-size:1.6rem;text-decoration:none}
+.menu a span{font-weight:900;font-size:min(7rem,15svh);line-height:1.1}
+.menu-button,.menu-close{position:fixed;z-index:20;top:1rem;right:1rem;background:#14261F;color:#F6C22D;border:0;font:700 1rem/1 Murecho,sans-serif;padding:.95rem 1.1rem}
+
+footer{position:relative;background:#2A0D12;color:#F4B3BF;padding:8svh 7vw 4svh 5vw;display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem 2rem}
+footer .name{font-weight:900;font-size:clamp(6rem,14vw,13rem);line-height:1}
+footer nav{display:grid;gap:.7rem;align-content:start}
+.credit{display:flex;flex-wrap:wrap;gap:.4rem 1.25rem;font-weight:700}
+footer .credit{grid-column:1/-1;font-size:1.25rem}
+footer small{grid-column:1/-1;font-size:.875rem}
+
+/* Motion on: chapters get scroll length and their stage stays put while it plays */
+.motion .scene{height:var(--len,300svh)}
+.motion .hero{--len:480svh}
+.motion #rooms{--len:330svh}
+.motion #baths{--len:470svh}
+.motion #dinner{--len:620svh}
+.motion #road{--len:230svh}
+.motion .stay{height:auto}
+.motion .run{height:320svh}
+.motion .ride{height:320svh}
+.motion .stage{position:sticky;top:0;height:100svh}
+.motion .open,.motion .after{position:absolute;inset:0;height:100%}
+.motion .valley{pointer-events:none}
+.motion .valley .slab{position:absolute;top:0;left:39%;width:31%;height:68%}
+.motion .valley .slab:first-child{display:block;left:0;width:7.6%;padding:0}
+.motion .doors{display:block}
+.motion .doors i{position:absolute;top:0;bottom:0;left:0;width:50.1%;background:var(--bg)}
+.motion .doors i+i{left:auto;right:0}
+.motion .rooms{margin-top:-20svh;background:linear-gradient(#0000 calc(20svh - 2px),var(--bg) 0)}
+.motion .baths{grid-template-rows:repeat(4,1fr)}
+.motion .baths li:hover .pic{width:calc(var(--w) + 9%)}
+.motion .baths .pic{transform-origin:0 50%}
+.motion .courses{right:auto;width:max-content;flex-wrap:nowrap;align-items:center;gap:7vw;padding:0 9vw}
+.motion .courses .dish{align-content:start;height:70svh}
+.motion .course-head{height:70svh}
+.motion .ride .stage{overflow:hidden}
+.motion .stay .run+.book{margin-top:-100svh}
+
+@media (max-width:760px),(max-aspect-ratio:1/1){
+  .rail,.links{display:none}
+  .menu-button{display:block}
+  .jp{font-size:min(11.5vw,6svh)}
+  .en{font-size:clamp(1.5rem,7vw,2.6rem)}
+  .title .jp,.flip .title .jp{top:6rem;right:1.1rem;left:auto}
+  .title .en,.flip .title .en{top:6.2rem;left:1.25rem;bottom:auto;right:auto;width:52vw}
+  .hero .title .jp{left:1rem;right:auto;top:5.6rem}
+  .hero .title .jp b{font-size:min(21vw,11svh)}
+  .hero .title .jp i{font-size:min(7vw,3.4svh)}
+  .hero .title .en{left:47vw;width:50vw;font-size:clamp(1.3rem,6.6vw,2.6rem)}
+  .hero .open>.button{top:auto;bottom:1.5rem;left:1.25rem;right:1.25rem}
+  .valley .slab{padding:3rem 1.25rem;gap:1.25rem}
+  .valley p{font-size:1.125rem}
+  .motion .valley .slab{left:30%;width:64%;height:66%;padding-top:5.5rem}
+  .rooms{grid-template-columns:1fr;gap:4rem;padding:6rem 1.25rem}
+  .rooms article:nth-child(n){margin-top:0;width:86%}
+  .rooms article:nth-child(2){justify-self:end}
+  .rooms .pic{aspect-ratio:4/3}
+  .baths li{gap:1rem;padding-right:1.25rem}
+  .motion .baths li:first-child{align-items:flex-end}
+  .baths .pic{width:calc(var(--w)*.55 + 18%)}
+  .baths p{font-size:1rem;line-height:1.35}
+  .course-head p{width:12rem;font-size:1rem}
+  .motion .courses{gap:14vw}
+  .courses .pic{height:50svh}
+  .ride .stage{grid-template:auto auto 1fr/1fr;padding-bottom:3rem}
+  .rail-pic{height:27svh;margin-right:15vw}
+  .road-pic{height:27svh;margin:2svh 0 0 25vw}
+  .ride ol{grid-column:auto;grid-template-columns:1fr;gap:1.5svh;padding:3svh 1.25rem 0 3rem;align-content:space-evenly}
+  .route{position:absolute;left:1.25rem;top:59svh;bottom:3rem;width:6px;height:auto;margin:0}
+  .route i{transform:scaleY(var(--p,1));transform-origin:50% 0}
+  .motion .stay .run+.book{margin-top:0}
+  .book{padding:3rem 1.25rem 4rem;gap:1rem;min-height:0}
+  .book .en{left:calc(1.25rem + min(11.5vw,6svh)*1.35 + 1rem)}
+  .fields{flex:1;width:auto;min-width:0}
+  footer{grid-template-columns:auto auto;padding:3rem 1.25rem;font-size:1rem}
+  footer .name{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
