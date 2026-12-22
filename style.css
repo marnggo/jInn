@@ -137,6 +137,7 @@ footer .credit{grid-column:1/-1;font-size:1.25rem}
 footer small{grid-column:1/-1;font-size:.875rem}
 
 /* Motion on: chapters get scroll length and their stage stays put while it plays */
+.motion{scroll-behavior:auto} /* Lenis eases the anchor links instead */
 .motion .scene{height:var(--len,300svh)}
 .motion .hero{--len:480svh}
 .motion #rooms{--len:330svh}

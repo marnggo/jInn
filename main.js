@@ -109,6 +109,10 @@ gsap.matchMedia().add('(prefers-reduced-motion:no-preference)', () => {
   const root = document.documentElement;
   root.classList.add('motion');
 
+  // Lightly weighted scroll: a higher lerp is lighter. While a dialog is open the browser handles the wheel, so the page behind stays put.
+  const lenis = new Lenis({ lerp: .12, autoRaf: true, anchors: { duration: 1.6 }, virtualScroll: () => !$('dialog[open]') });
+  lenis.on('scroll', ScrollTrigger.update);
+
   const play = (trigger, extra) => gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger, start: 'top top', end: 'bottom bottom', scrub: .6, ...extra } });
   const openers = {};
 
@@ -224,6 +228,7 @@ gsap.matchMedia().add('(prefers-reduced-motion:no-preference)', () => {
   ScrollTrigger.refresh();
   document.fonts.ready.then(() => ScrollTrigger.refresh());
   return () => {
+    lenis.destroy();
     water.removeEventListener('pointerdown', ripple); $('.book').removeEventListener('booked', lamps); root.classList.remove('motion');
     Object.values(cuts).forEach(c => { Object.assign(c.state, { zoom: 0, enter: 1, intro: 0 }); c.draw(); });
   };
